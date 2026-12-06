@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import './miller.js';
 import {OrbitControls} from 'three/examples/jsm/Addons.js';
 const scene = new THREE.Scene();
 
@@ -144,11 +145,10 @@ const lensMaterial = new THREE.ShaderMaterial({
     if (dot(pos, vel) > 0.0 && dot(pos, pos) > 1600.0) break;
 
     }
-    if (!captured) {
-               
-                float ring = exp(-(b - 2.6) * 8.0) * step(2.6, b);
-                col += trans * vec3(1.0, 0.85, 0.6) * ring * 0.9;
-                col += trans * starfield(vel);
+    if (!captured) {    
+        float ring = exp(-(b - 2.6) * 8.0) * step(2.6, b);
+        col += trans * vec3(1.0, 0.85, 0.6) * ring * 0.9;
+        col += trans * starfield(vel);
 
                
           }
